@@ -1,0 +1,29 @@
+{% if config.extra.consent %}
+<!-- Reo.dev (SA-9624): loads only after the visitor consents to the "reo" cookie.
+     The consent form reloads the page on Accept/Reject, so a page-load check is sufficient. -->
+<script>
+  (function () {
+    var consent = __md_get("__consent");
+    var form = document.forms.consent;
+
+    // Visitors who accepted something before Reo was added are asked once
+    // more, with the same default as a fresh visit. Visitors who rejected
+    // everything ({}) are not asked again. Material only stores ticked
+    // cookies, so a separate flag records that the Reo question was answered.
+    // The banner is opened the same way Material does it, without touching
+    // the URL hash, so the visitor keeps the anchor they arrived with.
+    if (consent && Object.keys(consent).length > 0 && !consent.reo &&
+        !__md_get("__consent_reo") && form.elements.reo) {
+      form.elements.reo.checked = true;
+      document.getElementById("__consent").hidden = false;
+    }
+    ["submit", "reset"].forEach(function (type) {
+      form.addEventListener(type, function () { __md_set("__consent_reo", true); });
+    });
+
+    if (consent && consent.reo) {
+      !function(){var e,t,n;e="f24f9060b21bf76",t=function(){Reo.init({clientID:"f24f9060b21bf76"})},(n=document.createElement("script")).src="https://static.reo.dev/"+e+"/reo.js",n.defer=!0,n.onload=t,document.head.appendChild(n)}();
+    }
+  })();
+</script>
+{% endif %}

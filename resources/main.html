@@ -14,3 +14,8 @@ This documentation is either for an old version, or for the unreleased 'main' ve
   <strong>Click here to go to the latest version.</strong>
 </a>
 {% endblock %}
+
+{% block scripts %}
+{{ super() }}
+{% include "partials/reo.html" %}
+{% endblock %}
