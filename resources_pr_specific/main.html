@@ -14,3 +14,8 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <strong>Click here to go to the released documentation.</strong>
 </a>
 {% endblock %}
+
+{% block scripts %}
+{{ super() }}
+{% include "partials/reo.html" %}
+{% endblock %}
